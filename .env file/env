@@ -1,0 +1,5 @@
+DB_USER=root
+DB_HOST=localhost
+DB_PASSWORD=Komali@123
+DB_DATABASE=snm2728db
+FLASK_SECRET_KEY=code678

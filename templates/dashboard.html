@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+
+    {% block addcss %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <!-- LEFT -->
+
+        <div class="nav-left">
+
+            <!-- LOGO -->
+
+            <div class="logo">
+
+                My<span>Portal</span>
+
+            </div>
+
+            <!-- MENU -->
+
+            <div class="menu">
+
+                <!-- NOTES MODULE -->
+
+                <div class="dropdown">
+
+                    <button class="dropbtn">
+
+                        Notes Module ▼
+
+                    </button>
+
+                    <div class="dropdown-content">
+
+                        <a href="{{ url_for('dashboard') }}">
+
+                            🏠 Home
+
+                        </a>
+
+                        <a href="{{ url_for('addnotes') }}">
+
+                            ➕ Add Notes
+
+                        </a>
+
+                        <a href="{{ url_for('viewallnotes') }}">
+
+                            📄 View All Notes
+
+                        </a>
+
+                        <a href="{{ url_for('getexceldata') }}">
+
+                            📊 Download Excel
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- FILES MODULE -->
+
+                <div class="dropdown">
+
+                    <button class="dropbtn">
+
+                        Files Module ▼
+
+                    </button>
+
+                    <div class="dropdown-content">
+
+                        <a href="{{ url_for('uploadfile') }}">
+
+                            📤 Upload File
+
+                        </a>
+
+                        <a href="{{ url_for('viewallfiles') }}">
+
+                            📁 View All Files
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="nav-right">
+
+            <!-- SEARCH FORM -->
+
+            <form action="{{ url_for('search') }}" method="POST" style="display:flex; align-items:center;">
+
+                <!-- SEARCH INPUT -->
+
+                <div class="search-box">
+
+                    <input type="text" name="sdata" placeholder="Search notes..." required>
+
+                </div>
+
+                <!-- SEARCH BUTTON -->
+
+                <button type="submit" class="search-btn">
+
+                    Search
+
+                </button>
+
+            </form>
+
+            <!-- USER NAME -->
+
+            <span style="
+                color:white;
+                margin-left:20px;
+                margin-right:20px;
+                font-weight:bold;
+            ">
+
+                {{ session.get('name') }}
+
+            </span>
+
+            <!-- LOGOUT -->
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages() %}
+
+    {% if messages %}
+
+    {% for message in messages %}
+
+    <div style="
+                    width:80%;
+                    margin:20px auto;
+                    padding:15px;
+                    background-color:#d4edda;
+                    color:#155724;
+                    border-radius:8px;
+                    text-align:center;
+                    font-weight:bold;
+                ">
+
+        {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+
+    {% endwith %}
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h1>
+
+            Welcome to Dashboard
+
+        </h1>
+
+        <p>
+
+            Stylish responsive navigation bar with advanced CSS effects,
+            animated dropdown menus, glowing buttons, responsive design,
+            smooth transitions, and modern UI styling.
+
+        </p>
+
+    </section>
+
+    <!-- PAGE CONTENT -->
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+
+</html>

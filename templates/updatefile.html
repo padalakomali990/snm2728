@@ -1,0 +1,33 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div style="padding:40px;">
+
+    <h1>
+
+        Update File
+
+    </h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input
+            type="file"
+            name="filedata"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+
+            Update File
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

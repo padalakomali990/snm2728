@@ -1,0 +1,83 @@
+{% extends "dashboard.html" %}
+
+{% block addcss %}
+
+<link rel="stylesheet" href="/static/addnotes.css">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="add-notes-container">
+
+    <div class="notes-card">
+
+        <h2>
+
+            Upload File
+
+        </h2>
+
+        <!-- FLASH MESSAGE -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div style="
+                        background-color:#d4edda;
+                        color:#155724;
+                        padding:10px;
+                        margin-bottom:20px;
+                        border-radius:5px;
+                        text-align:center;
+                        font-weight:bold;
+                    ">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+        <!-- UPLOAD FORM -->
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="form-group">
+
+                <label for="filedata">
+
+                    Choose File
+
+                </label>
+
+                <input
+                    type="file"
+                    id="filedata"
+                    name="filedata"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="save-btn">
+
+                Upload File
+                 
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
