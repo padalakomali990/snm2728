@@ -19,7 +19,7 @@ load_dotenv()
 db_user = os.getenv('DB_USER', 'flaskuser')
 db_host = os.getenv('DB_HOST', 'localhost')
 db_password = os.getenv('DB_PASSWORD')
-db_database = os.getenv('DB_DATABASE', 'flaskdb')
+db_database = os.getenv('DB_DATABASE', 'snm2728db')
 
 mydb = connection.MySQLConnection(
     user=db_user,
@@ -865,4 +865,4 @@ def search():
 # RUN APP
 if __name__ == '__main__':
 
-    app.run()
+    app.run(debug=True)
