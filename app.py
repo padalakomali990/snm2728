@@ -16,10 +16,10 @@ load_dotenv()
 
 # DATABASE
 
-db_user = os.getenv('DB_USER', 'flaskuser')
-db_host = os.getenv('DB_HOST', 'localhost')
-db_password = os.getenv('DB_PASSWORD')
-db_database = os.getenv('DB_DATABASE', 'snm2728db')
+db_user = "flaskuser"
+db_password = "password123"
+db_host = "localhost"
+db_database = "flaskdb"
 
 mydb = connection.MySQLConnection(
     user=db_user,
